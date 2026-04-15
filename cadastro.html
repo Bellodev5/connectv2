@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Cadastro — Sara Nossa Terra</title>
+<meta name="theme-color" content="#24576a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Cadastro Sara">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --sara-profundo: #24576a;
+    --sara-medio:    #4b8495;
+    --sara-luz:      #73eafe;
+    --sara-dark:     #1a3f4e;
+    --sara-darker:   #122e3a;
+    --green:  #2dd4bf;
+    --red:    #f87171;
+    --yellow: #fbbf24;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background: linear-gradient(160deg, var(--sara-darker) 0%, #0d2530 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 16px 40px;
+    -webkit-font-smoothing: antialiased;
+    overscroll-behavior: none;
+  }
+
+  /* ── HEADER ── */
+  .hd {
+    text-align: center;
+    margin-bottom: 28px;
+  }
+  .hd-icon {
+    width: 64px; height: 64px;
+    background: linear-gradient(135deg, var(--sara-medio), var(--sara-luz));
+    border-radius: 18px;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 28px; font-weight: 900; color: var(--sara-darker);
+    margin-bottom: 14px;
+    box-shadow: 0 0 40px rgba(115,234,254,.35);
+  }
+  .hd-church {
+    font-size: 11px; font-weight: 700; color: rgba(115,234,254,.5);
+    text-transform: uppercase; letter-spacing: .14em; margin-bottom: 6px;
+  }
+  .hd-title {
+    font-size: 24px; font-weight: 900; color: #fff;
+    line-height: 1.2;
+  }
+  .hd-sub {
+    font-size: 13px; color: rgba(207,234,241,.5);
+    margin-top: 6px; font-weight: 500;
+  }
+
+  /* ── CARD ── */
+  .card {
+    width: 100%; max-width: 440px;
+    background: rgba(30,74,92,.65);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(115,234,254,.15);
+    border-radius: 22px;
+    padding: 28px 24px;
+    box-shadow: 0 20px 60px rgba(0,0,0,.5);
+  }
+
+  /* ── FIELDS ── */
+  .f-group { margin-bottom: 16px; }
+  .f-label {
+    display: block;
+    font-size: 11px; font-weight: 700;
+    color: rgba(207,234,241,.65);
+    text-transform: uppercase; letter-spacing: .09em;
+    margin-bottom: 8px;
+  }
+  .f-input {
+    width: 100%;
+    background: rgba(115,234,254,.06);
+    border: 1.5px solid rgba(115,234,254,.15);
+    border-radius: 12px;
+    padding: 15px 16px;
+    font-size: 16px; /* 16px evita zoom no iOS */
+    color: #fff;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    transition: border-color .2s, background .2s, box-shadow .2s;
+    outline: none;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+  .f-input::placeholder { color: rgba(207,234,241,.3); font-weight: 500; }
+  .f-input:focus {
+    border-color: var(--sara-luz);
+    background: rgba(115,234,254,.1);
+    box-shadow: 0 0 0 3px rgba(115,234,254,.15);
+  }
+  select.f-input option { background: var(--sara-profundo); color: white; }
+
+  /* ── BUTTON ── */
+  .btn-submit {
+    width: 100%; margin-top: 8px;
+    background: linear-gradient(135deg, var(--sara-medio), var(--sara-luz));
+    color: var(--sara-darker);
+    border: none; border-radius: 14px;
+    padding: 18px;
+    font-size: 16px; font-weight: 900;
+    letter-spacing: .04em;
+    cursor: pointer;
+    transition: opacity .2s, transform .15s, box-shadow .2s;
+    box-shadow: 0 6px 28px rgba(115,234,254,.35);
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+  }
+  .btn-submit:active  { transform: scale(.97); }
+  .btn-submit:disabled { opacity: .55; cursor: not-allowed; transform: none; }
+
+  /* ── FEEDBACK ── */
+  .feedback {
+    display: none;
+    margin-top: 16px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    font-size: 14px; font-weight: 700;
+    text-align: center;
+    line-height: 1.45;
+  }
+  .feedback.ok  { background: rgba(45,212,191,.15); color: var(--green); border: 1px solid rgba(45,212,191,.3); }
+  .feedback.err { background: rgba(248,113,113,.15); color: var(--red);   border: 1px solid rgba(248,113,113,.3); }
+
+  /* ── CONTADOR ── */
+  .counter {
+    text-align: center;
+    margin-top: 22px;
+    font-size: 13px; font-weight: 700;
+    color: rgba(207,234,241,.4);
+  }
+  .counter span {
+    color: var(--sara-luz);
+    font-size: 20px; font-weight: 900;
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  /* ── SPINNER ── */
+  .spinner {
+    display: inline-block;
+    width: 18px; height: 18px;
+    border: 2.5px solid rgba(18,46,58,.4);
+    border-top-color: var(--sara-darker);
+    border-radius: 50%;
+    animation: spin .6s linear infinite;
+    flex-shrink: 0;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ── ÚLTIMA ENTRADA ── */
+  .last {
+    display: none;
+    margin-top: 16px;
+    padding: 12px 14px;
+    background: rgba(115,234,254,.06);
+    border: 1px solid rgba(115,234,254,.1);
+    border-radius: 10px;
+    font-size: 12.5px;
+    color: rgba(207,234,241,.6);
+    text-align: center;
+  }
+  .last strong { color: rgba(207,234,241,.9); }
+</style>
+</head>
+<body>
+
+<div class="hd">
+  <div class="hd-icon">C</div>
+  <div class="hd-church">Sara Nossa Terra · Itapema</div>
+  <div class="hd-title">Bem-vindo! 🙌</div>
+  <div class="hd-sub">Deixa seu contato e receba uma mensagem de boas-vindas</div>
+</div>
+
+<div class="card">
+  <div class="f-group">
+    <label class="f-label">Seu nome completo *</label>
+    <input class="f-input" id="cNome" type="text"
+      placeholder="João da Silva"
+      autocomplete="name" autocorrect="off" autocapitalize="words"
+      enterkeyhint="next">
+  </div>
+
+  <div class="f-group">
+    <label class="f-label">WhatsApp *</label>
+    <input class="f-input" id="cTel" type="tel"
+      placeholder="(47) 99999-9999"
+      maxlength="15" inputmode="numeric"
+      enterkeyhint="next">
+  </div>
+
+  <div class="f-group" style="margin-bottom:0">
+    <label class="f-label">Como chegou até nós? *</label>
+    <select class="f-input" id="cOrigem">
+      <option value="">Selecione…</option>
+      <option value="Culto">Culto</option>
+      <option value="Família">Família / Amigos</option>
+      <option value="Arena">Arena</option>
+      <option value="Evangelização">Evangelização</option>
+    </select>
+  </div>
+
+  <div class="feedback" id="feedback"></div>
+  <div class="last" id="lastEntry"></div>
+
+  <button class="btn-submit" id="btnSubmit" onclick="salvar()">
+    ✅ Cadastrar e receber mensagem
+  </button>
+</div>
+
+<div class="counter">
+  <span id="countNum">0</span>
+  cadastros hoje
+</div>
+
+<script>
+  // ── CONFIG ──────────────────────────────────────
+  // Aponta para o backend principal (mesmo domínio em prod, localhost em dev)
+  const API_BASE = '';  // ex: 'https://connect.sara.com.br' se domínio separado
+
+  let todayCount = 0;
+
+  // ── MÁSCARA TELEFONE ────────────────────────────
+  document.getElementById('cTel').addEventListener('input', function () {
+    let v = this.value.replace(/\D/g, '');
+    if (v.length > 11) v = v.slice(0, 11);
+    this.value = v.length <= 10
+      ? v.replace(/(\d{2})(\d{4})(\d{0,4})/, '($1) $2-$3').replace(/-$/, '')
+      : v.replace(/(\d{2})(\d{5})(\d{0,4})/, '($1) $2-$3').replace(/-$/, '');
+  });
+
+  // ── ENTER NAVIGATION ────────────────────────────
+  document.getElementById('cNome').addEventListener('keydown', e => {
+    if (e.key === 'Enter') document.getElementById('cTel').focus();
+  });
+  document.getElementById('cTel').addEventListener('keydown', e => {
+    if (e.key === 'Enter') document.getElementById('cOrigem').focus();
+  });
+
+  // ── SALVAR ──────────────────────────────────────
+  async function salvar() {
+    const nome   = document.getElementById('cNome').value.trim();
+    const tel    = document.getElementById('cTel').value.trim();
+    const origem = document.getElementById('cOrigem').value;
+
+    // validação
+    if (!nome)   { shake('cNome');   showFeedback('Informe seu nome completo', 'err'); return; }
+    if (!tel)    { shake('cTel');    showFeedback('Informe seu WhatsApp', 'err'); return; }
+    if (!origem) { shake('cOrigem'); showFeedback('Selecione como chegou até nós', 'err'); return; }
+
+    const btn = document.getElementById('btnSubmit');
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner"></span> Salvando…';
+    hideFeedback();
+
+    const now  = new Date();
+    const data = now.toLocaleDateString('pt-BR');
+    const hora = now.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+
+    try {
+      // 1. Salvar visitante
+      btn.innerHTML = '<span class="spinner"></span> Salvando…';
+      const saved = await post('/api/visitors', { nome, telefone: tel, origem, data, hora, usuario: 'Cadastro' });
+
+      // 2. Enviar WhatsApp
+      btn.innerHTML = '<span class="spinner"></span> Enviando mensagem…';
+      const mensagem = buildMensagem(nome, origem);
+      try {
+        await post('/api/send-whatsapp', { telefone: tel, mensagem, nome });
+      } catch (waErr) {
+        console.warn('[WA]', waErr);
+        // salvo mas WA falhou — ok, não bloqueia
+      }
+
+      // Sucesso
+      todayCount++;
+      document.getElementById('countNum').textContent = todayCount;
+
+      showFeedback(`🙏 Pronto, ${nome}! Você vai receber uma mensagem no WhatsApp em instantes.`, 'ok');
+      showLastEntry(nome, origem, hora);
+      clearForm();
+
+    } catch (err) {
+      console.error(err);
+      showFeedback('Erro ao salvar. Tente novamente.', 'err');
+    } finally {
+      btn.disabled = false;
+      btn.innerHTML = '✅ Cadastrar e receber mensagem';
+    }
+  }
+
+  function buildMensagem(nome, origem) {
+    return `🔥 SEJA MUITO BEM-VINDO(A) 🔥\nQue alegria ter você aqui hoje!\nSua presença é muito importante para nós.\n👉 Prepare o coração, Deus tem algo especial para a sua vida nesta noite.\n📍 Sara Nossa Terra – Itapema\nRua 458, 483 – Jardim Praia Mar\n📲 Instagram:\nhttps://www.instagram.com/sara.itapema/\nSinta-se em casa. 🙏🔥`;
+  }
+
+  async function post(path, body) {
+    const r = await fetch(API_BASE + path, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    });
+    if (!r.ok) {
+      const t = await r.text();
+      throw new Error(`HTTP ${r.status}: ${t}`);
+    }
+    return r.json();
+  }
+
+  // ── UI HELPERS ──────────────────────────────────
+  function clearForm() {
+    document.getElementById('cNome').value   = '';
+    document.getElementById('cTel').value    = '';
+    document.getElementById('cOrigem').value = '';
+    document.getElementById('cNome').focus();
+  }
+
+  function showFeedback(msg, type) {
+    const el = document.getElementById('feedback');
+    el.textContent = msg;
+    el.className = `feedback ${type}`;
+    el.style.display = 'block';
+  }
+  function hideFeedback() {
+    document.getElementById('feedback').style.display = 'none';
+  }
+
+  function showLastEntry(nome, origem, hora) {
+    const el = document.getElementById('lastEntry');
+    el.innerHTML = `Último: <strong>${nome}</strong> · ${origem} · ${hora}`;
+    el.style.display = 'block';
+  }
+
+  function shake(id) {
+    const el = document.getElementById(id);
+    el.style.transition = 'transform .08s';
+    el.style.transform = 'translateX(-6px)';
+    setTimeout(() => { el.style.transform = 'translateX(6px)'; }, 80);
+    setTimeout(() => { el.style.transform = 'translateX(-4px)'; }, 160);
+    setTimeout(() => { el.style.transform = 'none'; el.focus(); }, 240);
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,1608 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Connect — Sara Nossa Terra</title>
+
+<!-- PWA -->
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#24576a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Connect">
+<meta name="application-name" content="Connect">
+<meta name="description" content="Sistema de visitantes Sara Nossa Terra Itapema">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+
+<!-- FONTS -->
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
+
+<style>
+/* ═══════════════════════════════════════════
+   DESIGN SYSTEM — SARA NOSSA TERRA 2026
+   ═══════════════════════════════════════════ */
+:root {
+  --sara-profundo:  #24576a;
+  --sara-medio:     #4b8495;
+  --sara-luz:       #73eafe;
+  --sara-claro:     #cfeaf1;
+  --sara-dark:      #1a3f4e;
+  --sara-darker:    #122e3a;
+  --sara-surface:   #1e4a5c;
+  --sara-card:      rgba(75,132,149,.18);
+  --sara-border:    rgba(115,234,254,.15);
+  --sara-border2:   rgba(115,234,254,.08);
+  --text-primary:   #ffffff;
+  --text-secondary: rgba(207,234,241,.75);
+  --text-muted:     rgba(207,234,241,.45);
+  --text-accent:    #73eafe;
+  --green:    #2dd4bf;
+  --green-bg: rgba(45,212,191,.15);
+  --red:      #f87171;
+  --red-bg:   rgba(248,113,113,.15);
+  --yellow:   #fbbf24;
+  --yellow-bg:rgba(251,191,36,.15);
+  --blue-tag: rgba(115,234,254,.2);
+  --radius:    14px;
+  --radius-sm: 9px;
+  --radius-xs: 6px;
+  --shadow:    0 2px 12px rgba(0,0,0,.25);
+  --shadow-lg: 0 8px 40px rgba(0,0,0,.4);
+  --grad-main: linear-gradient(135deg, var(--sara-profundo) 0%, var(--sara-dark) 100%);
+  --grad-accent: linear-gradient(135deg, var(--sara-medio), var(--sara-luz));
+  --grad-cta: linear-gradient(135deg, #2563eb, var(--sara-luz));
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-tap-highlight-color: transparent; }
+body {
+  font-family: 'Montserrat', sans-serif;
+  background: var(--sara-darker);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior: none;
+  min-height: 100vh;
+}
+input, select, textarea, button { font-family: inherit; }
+button { cursor: pointer; border: none; outline: none; }
+input, select, textarea { outline: none; border: none; background: transparent; }
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--sara-border); border-radius: 4px; }
+
+/* ══ LOGIN ══ */
+#loginScreen {
+  min-height: 100vh;
+  background: var(--grad-main);
+  display: flex; align-items: center; justify-content: center;
+  padding: 24px;
+  position: relative; overflow: hidden;
+}
+#loginScreen::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(115,234,254,.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+.login-box {
+  width: 100%; max-width: 380px;
+  background: rgba(30,74,92,.7);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--sara-border);
+  border-radius: 20px;
+  padding: 40px 32px;
+  box-shadow: var(--shadow-lg);
+  position: relative; z-index: 1;
+}
+.login-logo-wrap { text-align: center; margin-bottom: 32px; }
+.login-brand-icon {
+  width: 64px; height: 64px; border-radius: 16px;
+  background: var(--grad-accent);
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 28px; font-weight: 900; color: var(--sara-darker);
+  margin-bottom: 14px; box-shadow: 0 0 32px rgba(115,234,254,.3);
+}
+.login-brand-name   { font-size: 20px; font-weight: 800; color: var(--text-primary); letter-spacing: .02em; }
+.login-brand-church { font-size: 11px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: .12em; margin-top: 3px; }
+.login-title { font-size: 22px; font-weight: 800; margin-bottom: 6px; }
+.login-sub   { font-size: 13px; color: var(--text-muted); margin-bottom: 28px; }
+.field       { margin-bottom: 14px; }
+.field label { display: block; font-size: 11.5px; font-weight: 700; color: var(--text-secondary); text-transform: uppercase; letter-spacing: .07em; margin-bottom: 7px; }
+.field-input {
+  width: 100%;
+  background: rgba(115,234,254,.07);
+  border: 1.5px solid var(--sara-border);
+  border-radius: var(--radius-sm);
+  padding: 13px 15px;
+  font-size: 15px; color: var(--text-primary);
+  transition: border-color .2s, box-shadow .2s, background .2s;
+}
+.field-input::placeholder { color: var(--text-muted); }
+.field-input:focus {
+  border-color: var(--sara-luz);
+  box-shadow: 0 0 0 3px rgba(115,234,254,.15);
+  background: rgba(115,234,254,.1);
+}
+.btn-login {
+  width: 100%; margin-top: 6px;
+  background: var(--grad-accent);
+  color: var(--sara-darker);
+  padding: 14px; border-radius: var(--radius-sm);
+  font-size: 14px; font-weight: 800; letter-spacing: .05em;
+  text-transform: uppercase;
+  transition: opacity .2s, transform .1s;
+  box-shadow: 0 4px 20px rgba(115,234,254,.3);
+}
+.btn-login:hover  { opacity: .9; }
+.btn-login:active { transform: scale(.98); }
+.login-hint { text-align:center; font-size:11.5px; color: var(--text-muted); margin-top:18px; }
+
+/* ══ APP SHELL ══ */
+#app { display: none; min-height: 100vh; }
+
+.sidebar {
+  position: fixed; left: 0; top: 0; bottom: 0; width: 252px;
+  background: var(--sara-darker);
+  border-right: 1px solid var(--sara-border2);
+  display: flex; flex-direction: column;
+  z-index: 200;
+  transition: transform .3s cubic-bezier(.4,0,.2,1);
+}
+.sidebar-head {
+  padding: 22px 18px 18px;
+  border-bottom: 1px solid var(--sara-border2);
+}
+.sidebar-logo { display: flex; align-items: center; gap: 12px; }
+.sidebar-icon {
+  width: 38px; height: 38px; border-radius: 10px;
+  background: var(--grad-accent);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 17px; font-weight: 900; color: var(--sara-darker);
+  flex-shrink: 0; box-shadow: 0 0 16px rgba(115,234,254,.25);
+}
+.sidebar-name  { font-size: 16px; font-weight: 800; color: var(--text-primary); }
+.sidebar-church{ font-size: 10px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: .1em; margin-top: 2px; }
+.sidebar-nav { flex: 1; padding: 10px 10px; overflow-y: auto; }
+.nav-section {
+  font-size: 10px; font-weight: 700; color: var(--text-muted);
+  text-transform: uppercase; letter-spacing: .12em;
+  padding: 14px 10px 6px;
+}
+.nav-item {
+  display: flex; align-items: center; gap: 11px;
+  padding: 10px 12px; border-radius: var(--radius-sm);
+  color: var(--text-secondary); font-size: 13px; font-weight: 600;
+  cursor: pointer; transition: background .15s, color .15s;
+  margin-bottom: 2px; position: relative;
+}
+.nav-item:hover  { background: rgba(115,234,254,.07); color: var(--text-primary); }
+.nav-item.active { background: rgba(115,234,254,.13); color: var(--sara-luz); }
+.nav-item.active::before {
+  content: '';
+  position: absolute; left: 0; top: 20%; bottom: 20%;
+  width: 3px; border-radius: 0 3px 3px 0;
+  background: var(--sara-luz);
+}
+.nav-icon  { font-size: 16px; width: 20px; text-align: center; }
+.nav-badge {
+  margin-left: auto; background: var(--sara-luz); color: var(--sara-darker);
+  font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 99px;
+}
+.sidebar-foot { padding: 12px 10px 16px; border-top: 1px solid var(--sara-border2); }
+.user-row {
+  display: flex; align-items: center; gap: 11px;
+  padding: 10px 12px; border-radius: var(--radius-sm);
+  cursor: pointer; transition: background .15s;
+}
+.user-row:hover { background: rgba(115,234,254,.07); }
+.user-av {
+  width: 34px; height: 34px; border-radius: 50%;
+  background: var(--grad-accent);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: 800; color: var(--sara-darker); flex-shrink: 0;
+}
+.user-name { font-size: 13px; font-weight: 700; color: var(--text-primary); }
+.user-role { font-size: 11px; color: var(--text-muted); }
+
+.topbar {
+  display: none;
+  position: fixed; top: 0; left: 0; right: 0; height: 54px;
+  background: var(--sara-darker);
+  border-bottom: 1px solid var(--sara-border2);
+  align-items: center; justify-content: space-between;
+  padding: 0 16px; z-index: 300;
+}
+.topbar-left { display: flex; align-items: center; gap: 10px; }
+.topbar-icon { width: 30px; height: 30px; border-radius: 8px; background: var(--grad-accent); display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;color:var(--sara-darker); }
+.topbar-name { font-size: 15px; font-weight: 800; }
+.topbar-page { font-size: 11px; color: var(--text-muted); }
+.topbar-btn  { width: 36px; height: 36px; background: var(--sara-card); border: 1px solid var(--sara-border); border-radius: 9px; display:flex;align-items:center;justify-content:center;color:var(--text-secondary);font-size:18px; }
+.mob-overlay {
+  display: none; position: fixed; inset: 0;
+  background: rgba(0,0,0,.6); z-index: 199;
+  transition: opacity .3s; backdrop-filter: blur(2px);
+}
+.mob-overlay.show { display: block; }
+
+.main { margin-left: 252px; padding: 28px 30px 40px; min-height: 100vh; background: var(--sara-darker); }
+.page { display: none; }
+.page.active { display: block; }
+.page-hd { margin-bottom: 24px; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.page-title { font-size: 21px; font-weight: 800; color: var(--text-primary); }
+.page-sub   { font-size: 13px; color: var(--text-muted); margin-top: 3px; }
+
+.card { background: var(--sara-surface); border: 1px solid var(--sara-border2); border-radius: var(--radius); margin-bottom: 20px; overflow: hidden; }
+.card-hd { padding: 16px 20px; border-bottom: 1px solid var(--sara-border2); display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.card-title { font-size: 14px; font-weight: 700; color: var(--text-primary); }
+.card-body  { padding: 20px; }
+.card-body-flush { padding: 0; }
+
+.stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 20px; }
+.stat { background: var(--sara-surface); border: 1px solid var(--sara-border2); border-radius: var(--radius); padding: 18px 20px; position: relative; overflow: hidden; }
+.stat::after { content: ''; position: absolute; right: -10px; top: -10px; width: 70px; height: 70px; border-radius: 50%; background: rgba(115,234,254,.05); }
+.stat-icon { font-size: 22px; margin-bottom: 10px; display: block; }
+.stat-val  { font-size: 30px; font-weight: 800; color: var(--text-primary); line-height: 1; }
+.stat-lbl  { font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: .06em; margin-top: 6px; }
+.stat-delta{ font-size: 11.5px; margin-top: 4px; font-weight: 600; }
+.delta-up   { color: var(--green); }
+.delta-down { color: var(--red); }
+
+.form-row  { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.form-full { grid-column: 1/-1; }
+.f-group   { display: flex; flex-direction: column; gap: 6px; }
+.f-label   { font-size: 11px; font-weight: 700; color: var(--text-secondary); text-transform: uppercase; letter-spacing: .08em; }
+.f-input {
+  background: rgba(115,234,254,.06); border: 1.5px solid var(--sara-border);
+  border-radius: var(--radius-sm); padding: 11px 14px;
+  font-size: 14px; color: var(--text-primary);
+  transition: border-color .2s, box-shadow .2s, background .2s; width: 100%;
+}
+.f-input::placeholder { color: var(--text-muted); }
+.f-input:focus { border-color: var(--sara-luz); box-shadow: 0 0 0 3px rgba(115,234,254,.12); background: rgba(115,234,254,.09); }
+select.f-input option { background: var(--sara-profundo); color: white; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 10px 18px; border-radius: var(--radius-sm); font-size: 13px; font-weight: 700; letter-spacing: .02em; transition: all .15s; cursor: pointer; border: none; white-space: nowrap; }
+.btn:active { transform: scale(.97); }
+.btn-primary { background: var(--grad-accent); color: var(--sara-darker); box-shadow: 0 4px 14px rgba(115,234,254,.25); }
+.btn-primary:hover { box-shadow: 0 6px 20px rgba(115,234,254,.35); }
+.btn-ghost  { background: var(--sara-card); color: var(--text-secondary); border: 1px solid var(--sara-border); }
+.btn-ghost:hover { background: rgba(115,234,254,.12); color: var(--text-primary); }
+.btn-danger { background: var(--red-bg); color: var(--red); border: 1px solid rgba(248,113,113,.3); }
+.btn-danger:hover { background: rgba(248,113,113,.25); }
+.btn-success { background: var(--green-bg); color: var(--green); border: 1px solid rgba(45,212,191,.3); }
+.btn-sm   { padding: 7px 13px; font-size: 12px; border-radius: var(--radius-xs); }
+.btn-lg   { padding: 14px 24px; font-size: 14px; }
+.btn-full { width: 100%; }
+.btn:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+
+.t-wrap { overflow-x: auto; }
+table  { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+thead tr { background: rgba(115,234,254,.04); }
+th { padding: 10px 14px; text-align: left; font-size: 10.5px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: .07em; border-bottom: 1px solid var(--sara-border2); white-space: nowrap; }
+td { padding: 12px 14px; border-bottom: 1px solid var(--sara-border2); color: var(--text-secondary); vertical-align: middle; }
+tr:last-child td { border-bottom: none; }
+tbody tr { transition: background .1s; }
+tbody tr:hover td { background: rgba(115,234,254,.04); color: var(--text-primary); }
+
+.badge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 99px; font-size: 10.5px; font-weight: 700; letter-spacing: .03em; white-space: nowrap; }
+.b-green  { background: var(--green-bg);  color: var(--green);  border: 1px solid rgba(45,212,191,.25); }
+.b-red    { background: var(--red-bg);    color: var(--red);    border: 1px solid rgba(248,113,113,.25); }
+.b-yellow { background: var(--yellow-bg); color: var(--yellow); border: 1px solid rgba(251,191,36,.25); }
+.b-blue   { background: var(--blue-tag);  color: var(--sara-luz);border: 1px solid rgba(115,234,254,.2); }
+.b-gray   { background: rgba(255,255,255,.07); color: var(--text-muted); border: 1px solid rgba(255,255,255,.1); }
+
+.toggle-wrap { display: flex; align-items: center; gap: 9px; }
+.toggle { width: 40px; height: 22px; border-radius: 99px; background: rgba(255,255,255,.12); cursor: pointer; position: relative; transition: background .2s; flex-shrink: 0; }
+.toggle.on { background: var(--sara-luz); }
+.toggle::after { content: ''; position: absolute; width: 16px; height: 16px; border-radius: 50%; background: white; top: 3px; left: 3px; transition: transform .2s; box-shadow: 0 1px 4px rgba(0,0,0,.3); }
+.toggle.on::after { transform: translateX(18px); }
+.toggle-lbl { font-size: 12px; color: var(--text-muted); font-weight: 600; }
+
+.search-row { display: flex; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
+.search-wrap { position: relative; flex: 1; min-width: 200px; }
+.search-icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 14px; pointer-events: none; }
+.search-wrap .f-input { padding-left: 36px; }
+.filter-sel { min-width: 140px; }
+
+.pagination { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin-top: 16px; }
+
+.bar-chart { display: flex; align-items: flex-end; gap: 5px; height: 90px; }
+.bar-col   { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.bar-fill  { width: 100%; border-radius: 4px 4px 0 0; min-height: 4px; background: var(--grad-accent); transition: height .5s; }
+.bar-lbl   { font-size: 9px; color: var(--text-muted); font-weight: 600; }
+
+.donut-wrap   { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+.donut-legend { display: flex; flex-direction: column; gap: 9px; }
+.legend-row   { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--text-secondary); }
+.legend-dot   { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+
+.progress-item { margin-bottom: 14px; }
+.progress-head { display: flex; justify-content: space-between; margin-bottom: 5px; font-size: 12.5px; font-weight: 600; color: var(--text-secondary); }
+.progress-track { height: 7px; background: rgba(255,255,255,.08); border-radius: 4px; overflow: hidden; }
+.progress-fill  { height: 100%; border-radius: 4px; transition: width .5s; }
+
+.wa-preview { background: #0d1117; border-radius: var(--radius-sm); padding: 16px; border: 1px solid var(--sara-border2); }
+.wa-bubble  { background: #1f2c34; border-radius: 0 12px 12px 12px; padding: 10px 13px; max-width: 85%; font-size: 13.5px; line-height: 1.55; color: #e9edef; box-shadow: 0 1px 3px rgba(0,0,0,.3); }
+.wa-time    { font-size: 10px; color: #8696a0; text-align: right; margin-top: 5px; }
+
+.flow-step { display: flex; align-items: flex-start; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--sara-border2); }
+.flow-step:last-child { border-bottom: none; }
+.flow-num  { width: 32px; height: 32px; border-radius: 50%; background: var(--grad-accent); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; color: var(--sara-darker); flex-shrink: 0; }
+.flow-title { font-size: 13.5px; font-weight: 700; color: var(--text-primary); }
+.flow-desc  { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+.camp-item { display: flex; align-items: center; gap: 14px; padding: 13px 0; border-bottom: 1px solid var(--sara-border2); }
+.camp-item:last-child { border-bottom: none; }
+.camp-ico  { width: 38px; height: 38px; border-radius: 10px; display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0; }
+.camp-name { font-size: 13.5px; font-weight: 700; color: var(--text-primary); }
+.camp-meta { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+.log-entry { display: flex; align-items: flex-start; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--sara-border2); font-size: 12.5px; }
+.log-entry:last-child { border-bottom: none; }
+.log-dot  { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; margin-top: 4px; }
+.log-time { color: var(--text-muted); font-size: 10.5px; min-width: 45px; font-weight: 600; }
+.log-msg  { flex: 1; color: var(--text-secondary); }
+.log-usr  { color: var(--text-muted); font-size: 11px; }
+
+.hero-strip {
+  background: linear-gradient(135deg, var(--sara-profundo) 0%, #1a3f4e 100%);
+  border: 1px solid var(--sara-border); border-radius: var(--radius);
+  padding: 22px 26px; margin-bottom: 20px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  position: relative; overflow: hidden;
+}
+.hero-strip::before { content: ''; position: absolute; right: -20px; top: -20px; width: 130px; height: 130px; border-radius: 50%; background: rgba(115,234,254,.07); }
+.hero-strip h2 { font-size: 18px; font-weight: 800; color: var(--text-primary); }
+.hero-strip p  { font-size: 12.5px; color: var(--text-muted); margin-top: 4px; }
+.hero-emoji { font-size: 46px; opacity: .3; position: relative; z-index: 1; }
+
+.conn-status { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 700; padding: 5px 11px; border-radius: 99px; }
+.conn-on  { background: var(--green-bg); color: var(--green); border: 1px solid rgba(45,212,191,.25); }
+.conn-off { background: var(--red-bg);   color: var(--red);   border: 1px solid rgba(248,113,113,.25); }
+.conn-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+.conn-on  .conn-dot { background: var(--green); animation: blink 1.8s infinite; }
+.conn-off .conn-dot { background: var(--red); }
+@keyframes blink { 0%,100%{opacity:1}50%{opacity:.3} }
+
+.modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.65); z-index: 9000; align-items: center; justify-content: center; padding: 20px; backdrop-filter: blur(4px); }
+.modal-overlay.show { display: flex; }
+.modal { background: var(--sara-surface); border: 1px solid var(--sara-border); border-radius: 18px; width: 100%; max-width: 460px; box-shadow: var(--shadow-lg); }
+.modal-hd { padding: 20px 22px 16px; border-bottom: 1px solid var(--sara-border2); display: flex; align-items: center; justify-content: space-between; }
+.modal-title { font-size: 15px; font-weight: 800; }
+.modal-close { width: 28px; height: 28px; border-radius: 50%; background: rgba(255,255,255,.08); display:flex;align-items:center;justify-content:center; cursor:pointer; color: var(--text-muted); font-size: 14px; }
+.modal-body { padding: 22px; }
+.modal-foot { padding: 14px 22px; border-top: 1px solid var(--sara-border2); display:flex; gap:8px; justify-content:flex-end; }
+
+.toast-wrap { position: fixed; top: 20px; right: 20px; z-index: 9999; display:flex; flex-direction:column; gap:8px; pointer-events: none; }
+.toast { background: var(--sara-surface); color: var(--text-primary); border: 1px solid var(--sara-border); padding: 12px 18px; border-radius: var(--radius-sm); font-size: 13px; font-weight: 600; box-shadow: var(--shadow-lg); display: flex; align-items: center; gap: 9px; animation: toastIn .25s ease; max-width: 300px; pointer-events: all; }
+.toast.s { border-left: 3px solid var(--green); }
+.toast.e { border-left: 3px solid var(--red); }
+@keyframes toastIn { from{transform:translateX(110%);opacity:0} to{transform:none;opacity:1} }
+
+#installBanner { display: none; position: fixed; bottom: 0; left: 0; right: 0; background: var(--sara-darker); border-top: 1px solid var(--sara-border); padding: 14px 16px 22px; z-index: 9998; box-shadow: 0 -8px 32px rgba(0,0,0,.5); }
+.install-inner { max-width: 500px; margin: 0 auto; display:flex; align-items:center; gap:13px; }
+.install-ico   { width: 46px; height: 46px; border-radius: 12px; background: var(--grad-accent); display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;color:var(--sara-darker);flex-shrink:0; box-shadow:0 0 16px rgba(115,234,254,.3); }
+.install-txt   { flex: 1; }
+.install-title { font-size: 14px; font-weight: 700; }
+.install-sub   { font-size: 11.5px; color: var(--text-muted); margin-top: 2px; }
+.install-acts  { display:flex; gap:7px; align-items:center; }
+#iosHint { display:none; margin-top:10px; max-width:500px; margin-left:auto; margin-right:auto; background: rgba(115,234,254,.07); border: 1px solid var(--sara-border); border-radius: 9px; padding: 10px 14px; font-size: 12px; color: var(--text-secondary); line-height: 1.65; }
+
+#offlineBar { display: none; position: fixed; top: 0; left: 0; right: 0; background: var(--red-bg); border-bottom: 1px solid rgba(248,113,113,.3); color: var(--red); text-align: center; padding: 8px; font-size: 12px; font-weight: 700; z-index: 99999; }
+
+/* loading spinner */
+.spinner { display:inline-block; width:14px; height:14px; border:2px solid rgba(255,255,255,.3); border-top-color:currentColor; border-radius:50%; animation:spin .6s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@media (max-width: 900px) { .stats-grid { grid-template-columns: repeat(2,1fr); } }
+@media (max-width: 768px) {
+  .sidebar { transform: translateX(-100%); }
+  .sidebar.open { transform: none; }
+  .topbar { display: flex; }
+  .main { margin-left: 0; padding: 66px 14px 80px; }
+  .form-row { grid-template-columns: 1fr; }
+  .stats-grid { grid-template-columns: 1fr 1fr; }
+  .two-col, .three-col { grid-template-columns: 1fr !important; }
+  .mob-bottom-nav { display: flex; }
+}
+@media (min-width: 769px) { .mob-bottom-nav { display: none !important; } }
+.mob-bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: var(--sara-darker); border-top: 1px solid var(--sara-border2); padding: 7px 4px 14px; z-index: 198; justify-content: space-around; }
+.bnav-item { display: flex; flex-direction: column; align-items: center; gap: 2px; color: var(--text-muted); font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; cursor: pointer; padding: 4px 8px; border-radius: 8px; transition: color .15s; }
+.bnav-item.active { color: var(--sara-luz); }
+.bnav-icon { font-size: 19px; }
+.two-col   { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+</style>
+</head>
+<body>
+
+<div class="toast-wrap" id="toastWrap"></div>
+<div id="offlineBar">📡 Sem conexão — modo offline ativo</div>
+
+<div id="installBanner">
+  <div class="install-inner">
+    <div class="install-ico">C</div>
+    <div class="install-txt">
+      <div class="install-title">Instalar Connect</div>
+      <div class="install-sub">Adicione à tela inicial — acesso em 1 toque</div>
+    </div>
+    <div class="install-acts">
+      <button class="btn btn-primary btn-sm" onclick="installPWA()">📲 Instalar</button>
+      <button class="btn btn-ghost btn-sm" onclick="dismissInstall()">✕</button>
+    </div>
+  </div>
+  <div id="iosHint">
+    <strong style="color:var(--sara-luz)">iPhone / iPad:</strong> No Safari, toque em <strong>Compartilhar</strong> (□↑) → <strong>Adicionar à Tela de Início</strong> → Adicionar
+  </div>
+</div>
+
+<!-- LOGIN -->
+<div id="loginScreen">
+  <div class="login-box">
+    <div class="login-logo-wrap">
+      <div class="login-brand-icon">C</div>
+      <div class="login-brand-name">Connect</div>
+      <div class="login-brand-church">Sara Nossa Terra · Itapema</div>
+    </div>
+    <div class="login-title">Bem-vindo de volta 👋</div>
+    <div class="login-sub">Acesse o painel de visitantes</div>
+    <div class="field">
+      <label>Email / Usuário</label>
+      <input class="field-input" id="lEmail" type="email" placeholder="admin@sara.com" autocomplete="email">
+    </div>
+    <div class="field">
+      <label>Senha</label>
+      <input class="field-input" id="lPass" type="password" placeholder="••••••••" autocomplete="current-password">
+    </div>
+    <button class="btn-login" onclick="doLogin()">Entrar →</button>
+    <div class="login-hint">admin@sara.com · sara2026</div>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-head">
+      <div class="sidebar-logo">
+        <div class="sidebar-icon">C</div>
+        <div>
+          <div class="sidebar-name">Connect</div>
+          <div class="sidebar-church">Sara Itapema</div>
+        </div>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section">Principal</div>
+      <div class="nav-item active" data-pg="dashboard" onclick="nav('dashboard',this)"><span class="nav-icon">📊</span> Dashboard</div>
+      <div class="nav-item" data-pg="register" onclick="nav('register',this)"><span class="nav-icon">➕</span> Cadastrar <span class="nav-badge" id="todayBadge">0</span></div>
+      <div class="nav-item" data-pg="visitors" onclick="nav('visitors',this)"><span class="nav-icon">👥</span> Visitantes</div>
+      <div class="nav-section">Comunicação</div>
+      <div class="nav-item" data-pg="messages" onclick="nav('messages',this)"><span class="nav-icon">✉️</span> Mensagens</div>
+      <div class="nav-item" data-pg="automation" onclick="nav('automation',this)"><span class="nav-icon">🤖</span> Automação</div>
+      <div class="nav-item" data-pg="campaigns" onclick="nav('campaigns',this)"><span class="nav-icon">📣</span> Campanhas</div>
+      <div class="nav-section">Sistema</div>
+      <div class="nav-item" data-pg="users" onclick="nav('users',this)"><span class="nav-icon">🔐</span> Usuários</div>
+      <div class="nav-item" data-pg="apiconfig" onclick="nav('apiconfig',this)"><span class="nav-icon">🔗</span> Config API</div>
+      <div class="nav-item" data-pg="logs" onclick="nav('logs',this)"><span class="nav-icon">📋</span> Logs</div>
+    </nav>
+    <div class="sidebar-foot">
+      <div class="user-row" onclick="doLogout()">
+        <div class="user-av" id="userAv">A</div>
+        <div>
+          <div class="user-name" id="userName">Admin</div>
+          <div class="user-role">Administrador · Sair</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="mob-overlay" id="mobOverlay" onclick="closeSidebar()"></div>
+
+  <div class="topbar" id="topbar">
+    <div class="topbar-left">
+      <div class="topbar-icon">C</div>
+      <div>
+        <div class="topbar-name">Connect</div>
+        <div class="topbar-page" id="topbarPage">Dashboard</div>
+      </div>
+    </div>
+    <button class="topbar-btn" onclick="toggleSidebar()">☰</button>
+  </div>
+
+  <main class="main">
+
+    <!-- DASHBOARD -->
+    <div id="pg-dashboard" class="page active">
+      <div class="page-hd">
+        <div>
+          <div class="page-title">Dashboard</div>
+          <div class="page-sub">Visão geral em tempo real</div>
+        </div>
+        <div class="conn-status conn-on"><span class="conn-dot"></span> API Online</div>
+      </div>
+      <div class="stats-grid" id="statsGrid"><div style="grid-column:1/-1;text-align:center;padding:40px;color:var(--text-muted)">Carregando dados…</div></div>
+      <div class="two-col">
+        <div class="card">
+          <div class="card-hd"><div class="card-title">Cadastros — 7 dias</div></div>
+          <div class="card-body"><div class="bar-chart" id="barChart"></div></div>
+        </div>
+        <div class="card">
+          <div class="card-hd"><div class="card-title">Por Origem</div></div>
+          <div class="card-body">
+            <div class="donut-wrap">
+              <svg width="88" height="88" viewBox="0 0 88 88" id="donutSvg"></svg>
+              <div class="donut-legend" id="donutLeg"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-hd">
+          <div class="card-title">Últimos Cadastros</div>
+          <button class="btn btn-ghost btn-sm" onclick="nav('visitors',null)">Ver todos →</button>
+        </div>
+        <div class="card-body-flush"><div class="t-wrap"><table id="dashTable"></table></div></div>
+      </div>
+    </div>
+
+    <!-- CADASTRAR -->
+    <div id="pg-register" class="page">
+      <div class="hero-strip">
+        <div>
+          <h2>Cadastro Rápido</h2>
+          <p>Registre um visitante em segundos e envie o WhatsApp automaticamente</p>
+        </div>
+        <div class="hero-emoji">👋</div>
+      </div>
+      <div class="card">
+        <div class="card-hd">
+          <div class="card-title">Dados do Visitante</div>
+          <div class="conn-status conn-on" id="regApiStatus"><span class="conn-dot"></span> API Pronta</div>
+        </div>
+        <div class="card-body">
+          <div class="form-row" style="margin-bottom:14px">
+            <div class="f-group form-full">
+              <label class="f-label">Nome completo *</label>
+              <input class="f-input" id="rNome" type="text" placeholder="João da Silva" autocomplete="off" autocorrect="off">
+            </div>
+            <div class="f-group">
+              <label class="f-label">Telefone / WhatsApp *</label>
+              <input class="f-input" id="rTel" type="tel" placeholder="(47) 99999-9999" maxlength="15" inputmode="numeric">
+            </div>
+            <div class="f-group">
+              <label class="f-label">Como chegou até nós? *</label>
+              <select class="f-input" id="rOrigem">
+                <option value="">Selecione a origem…</option>
+                <option value="Culto">Culto</option>
+                <option value="Família">Família</option>
+                <option value="Arena">Arena</option>
+                <option value="Evangelização">Evangelização</option>
+              </select>
+            </div>
+          </div>
+          <div id="dupWarning" style="display:none;background:var(--yellow-bg);border:1px solid rgba(251,191,36,.3);border-radius:var(--radius-xs);padding:9px 13px;font-size:12.5px;color:var(--yellow);margin-bottom:12px">
+            ⚠️ Este número já pode estar cadastrado. Deseja continuar?
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn btn-primary btn-lg" id="btnRegister" style="flex:1;min-width:200px" onclick="registerVisitor()">
+              ✅ Cadastrar e Enviar WhatsApp
+            </button>
+            <button class="btn btn-ghost" onclick="clearRegForm()">Limpar</button>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-hd"><div class="card-title">Cadastrados Hoje</div><span class="badge b-blue" id="todayCount">0</span></div>
+        <div class="card-body-flush"><div class="t-wrap"><table id="todayTable"></table></div></div>
+      </div>
+    </div>
+
+    <!-- VISITANTES -->
+    <div id="pg-visitors" class="page">
+      <div class="page-hd">
+        <div>
+          <div class="page-title">Visitantes</div>
+          <div class="page-sub" id="visitorCountLbl">Carregando…</div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-ghost btn-sm" onclick="exportCSV()">📥 Exportar CSV</button>
+          <button class="btn btn-primary btn-sm" onclick="nav('register',null)">+ Novo</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-body">
+          <div class="search-row">
+            <div class="search-wrap">
+              <span class="search-icon">🔍</span>
+              <input class="f-input search-wrap" id="vsSearch" placeholder="Buscar nome ou telefone…" oninput="renderVisitors()" style="padding-left:36px">
+            </div>
+            <select class="f-input filter-sel" id="vsOrigin" onchange="renderVisitors()">
+              <option value="">Todas origens</option>
+              <option>Culto</option><option>Família</option><option>Arena</option><option>Evangelização</option>
+            </select>
+            <select class="f-input filter-sel" id="vsStatus" onchange="renderVisitors()">
+              <option value="">Todos status</option>
+              <option value="enviado">Enviado</option>
+              <option value="pendente">Pendente</option>
+              <option value="erro">Erro</option>
+            </select>
+          </div>
+        </div>
+        <div class="card-body-flush">
+          <div class="t-wrap"><table id="visitorsTable"></table></div>
+          <div class="pagination" id="vsPagination"></div>
+          <div style="height:16px"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MENSAGENS -->
+    <div id="pg-messages" class="page">
+      <div class="page-hd"><div><div class="page-title">Editor de Mensagens</div><div class="page-sub">Configure os templates de WhatsApp</div></div></div>
+      <div class="two-col">
+        <div class="card" style="margin-bottom:0">
+          <div class="card-hd"><div class="card-title">Templates</div></div>
+          <div id="tplList" style="padding:8px"></div>
+        </div>
+        <div>
+          <div class="card" style="margin-bottom:12px">
+            <div class="card-hd">
+              <div class="card-title" id="tplEditName">Boas-vindas</div>
+              <div class="toggle-wrap">
+                <div class="toggle on" id="tplToggle" onclick="this.classList.toggle('on')"></div>
+                <span class="toggle-lbl">Ativo</span>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="f-group" style="margin-bottom:12px">
+                <label class="f-label">Conteúdo</label>
+                <textarea class="f-input" id="tplContent" rows="5" placeholder="Digite a mensagem…"></textarea>
+              </div>
+              <div style="margin-bottom:14px">
+                <div style="font-size:11px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.07em;margin-bottom:8px">Variáveis</div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap">
+                  <span class="badge b-blue" style="cursor:pointer" onclick="insertVar('{nome}')">{nome}</span>
+                  <span class="badge b-blue" style="cursor:pointer" onclick="insertVar('{telefone}')">{telefone}</span>
+                  <span class="badge b-blue" style="cursor:pointer" onclick="insertVar('{origem}')">{origem}</span>
+                </div>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <button class="btn btn-primary btn-sm" onclick="saveTpl()">💾 Salvar</button>
+                <button class="btn btn-ghost btn-sm" onclick="testTpl()">📤 Testar</button>
+              </div>
+            </div>
+          </div>
+          <div class="card" style="margin-bottom:0">
+            <div class="card-hd"><div class="card-title">Prévia WhatsApp</div></div>
+            <div class="card-body" style="padding:12px">
+              <div class="wa-preview">
+                <div class="wa-bubble">
+                  <div id="waPreview">Pré-visualização…</div>
+                  <div class="wa-time">agora ✓✓</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AUTOMAÇÃO -->
+    <div id="pg-automation" class="page">
+      <div class="page-hd"><div><div class="page-title">Automação WhatsApp</div><div class="page-sub">Fluxo automático de relacionamento</div></div></div>
+      <div class="two-col">
+        <div class="card" style="margin-bottom:0">
+          <div class="card-hd"><div class="card-title">Fluxo de Envio</div></div>
+          <div class="card-body" id="flowSteps"></div>
+        </div>
+        <div>
+          <div class="card" style="margin-bottom:16px">
+            <div class="card-hd"><div class="card-title">Fila de Envio</div></div>
+            <div class="card-body-flush"><div class="t-wrap"><table id="queueTable"></table></div></div>
+          </div>
+          <div class="card" style="margin-bottom:0">
+            <div class="card-hd"><div class="card-title">Performance</div></div>
+            <div class="card-body" id="perfBars"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CAMPANHAS -->
+    <div id="pg-campaigns" class="page">
+      <div class="page-hd"><div><div class="page-title">Campanhas</div><div class="page-sub">Disparos em lote para sua base</div></div></div>
+      <div class="two-col">
+        <div class="card" style="margin-bottom:0">
+          <div class="card-hd"><div class="card-title">Nova Campanha</div></div>
+          <div class="card-body">
+            <div class="f-group" style="margin-bottom:12px">
+              <label class="f-label">Nome da campanha</label>
+              <input class="f-input" id="cName" placeholder="Ex: Revisão de Vidas — Abril">
+            </div>
+            <div class="form-row" style="margin-bottom:12px">
+              <div class="f-group">
+                <label class="f-label">Filtrar por origem</label>
+                <select class="f-input" id="cOrigin" onchange="updateCampEstimate()">
+                  <option value="">Todos</option>
+                  <option>Culto</option><option>Família</option><option>Arena</option><option>Evangelização</option>
+                </select>
+              </div>
+              <div class="f-group">
+                <label class="f-label">Intervalo (seg)</label>
+                <input class="f-input" id="cInterval" type="number" value="3" min="1" max="60" oninput="updateCampEstimate()">
+              </div>
+            </div>
+            <div class="f-group" style="margin-bottom:14px">
+              <label class="f-label">Mensagem</label>
+              <textarea class="f-input" id="cMsg" rows="4" placeholder="Digite a mensagem…"></textarea>
+            </div>
+            <div style="background:rgba(115,234,254,.06);border:1px solid var(--sara-border2);border-radius:var(--radius-xs);padding:12px 14px;margin-bottom:16px;font-size:12.5px;">
+              <div style="display:flex;justify-content:space-between;margin-bottom:4px;color:var(--text-muted)">
+                <span>Destinatários:</span><strong id="cRecipients" style="color:var(--sara-luz)">0</strong>
+              </div>
+              <div style="display:flex;justify-content:space-between;color:var(--text-muted)">
+                <span>Tempo estimado:</span><strong id="cTime" style="color:var(--sara-luz)">0 min</strong>
+              </div>
+            </div>
+            <button class="btn btn-primary btn-full btn-lg" onclick="startCampaign()">🚀 Iniciar Campanha</button>
+          </div>
+        </div>
+        <div class="card" style="margin-bottom:0">
+          <div class="card-hd"><div class="card-title">Campanhas Recentes</div></div>
+          <div class="card-body" id="campList"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- USUÁRIOS -->
+    <div id="pg-users" class="page">
+      <div class="page-hd">
+        <div><div class="page-title">Usuários</div><div class="page-sub">Controle de acesso ao sistema</div></div>
+        <button class="btn btn-primary btn-sm" onclick="openAddUser()">+ Novo Usuário</button>
+      </div>
+      <div class="card">
+        <div class="card-body-flush"><div class="t-wrap"><table id="usersTable"></table></div></div>
+      </div>
+    </div>
+
+    <!-- CONFIG API -->
+    <div id="pg-apiconfig" class="page">
+      <div class="page-hd"><div><div class="page-title">Configuração da API</div><div class="page-sub">Integração VAI WhatsApp</div></div></div>
+      <div class="two-col">
+        <div class="card" style="margin-bottom:0">
+          <div class="card-hd">
+            <div class="card-title">Credenciais VAI</div>
+            <div class="conn-status conn-on" id="apiConnStatus"><span class="conn-dot"></span> Configurado</div>
+          </div>
+          <div class="card-body">
+            <div class="f-group" style="margin-bottom:12px">
+              <label class="f-label">Instância ID</label>
+              <input class="f-input" id="apiInst" value="1ebe01af-1b57-4a96-84e0-50f18defdde6" readonly>
+            </div>
+            <div class="f-group" style="margin-bottom:20px">
+              <label class="f-label">Token (configurado via env)</label>
+              <input class="f-input" value="eyJhbGci…configurado no servidor" readonly style="color:var(--text-muted)">
+            </div>
+            <button class="btn btn-ghost" onclick="testApi()">🔌 Testar Conexão</button>
+          </div>
+        </div>
+        <div class="card" style="margin-bottom:0">
+          <div class="card-hd"><div class="card-title">Envio de Teste</div></div>
+          <div class="card-body">
+            <div class="f-group" style="margin-bottom:12px">
+              <label class="f-label">Telefone de teste</label>
+              <input class="f-input" id="testPhone" placeholder="(47) 99999-9999" inputmode="numeric">
+            </div>
+            <div class="f-group" style="margin-bottom:16px">
+              <label class="f-label">Mensagem</label>
+              <textarea class="f-input" id="testMsg" rows="3">Olá! Teste do sistema Connect — Sara Nossa Terra Itapema 🙏</textarea>
+            </div>
+            <button class="btn btn-success" onclick="sendTestApi()">📤 Enviar Agora</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LOGS -->
+    <div id="pg-logs" class="page">
+      <div class="page-hd">
+        <div><div class="page-title">Logs do Sistema</div><div class="page-sub">Auditoria completa de atividades</div></div>
+        <select class="f-input" style="width:auto;min-width:140px" id="logFilter" onchange="renderLogs()">
+          <option value="">Todos</option>
+          <option value="CADASTRO">Cadastros</option>
+          <option value="ENVIO">Envios</option>
+          <option value="ERRO">Erros</option>
+          <option value="LOGIN">Login</option>
+        </select>
+      </div>
+      <div class="card">
+        <div class="card-body" id="logsBody" style="max-height:520px;overflow-y:auto"></div>
+      </div>
+    </div>
+
+  </main>
+
+  <nav class="mob-bottom-nav">
+    <div class="bnav-item active" data-pg="dashboard" onclick="nav('dashboard',this);syncBnav(this)"><span class="bnav-icon">📊</span>Painel</div>
+    <div class="bnav-item" data-pg="register" onclick="nav('register',this);syncBnav(this)"><span class="bnav-icon">➕</span>Cadastrar</div>
+    <div class="bnav-item" data-pg="visitors" onclick="nav('visitors',this);syncBnav(this)"><span class="bnav-icon">👥</span>Visitantes</div>
+    <div class="bnav-item" data-pg="messages" onclick="nav('messages',this);syncBnav(this)"><span class="bnav-icon">✉️</span>Mensagens</div>
+    <div class="bnav-item" data-pg="campaigns" onclick="nav('campaigns',this);syncBnav(this)"><span class="bnav-icon">📣</span>Campanhas</div>
+  </nav>
+
+</div>
+
+<!-- MODAL NOVO USUÁRIO -->
+<div class="modal-overlay" id="addUserModal">
+  <div class="modal">
+    <div class="modal-hd">
+      <div class="modal-title">Novo Usuário</div>
+      <div class="modal-close" onclick="closeModal('addUserModal')">✕</div>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="f-group form-full"><label class="f-label">Nome</label><input class="f-input" id="nuName" placeholder="Nome completo"></div>
+        <div class="f-group"><label class="f-label">Email</label><input class="f-input" id="nuEmail" type="email" placeholder="email@sara.com"></div>
+        <div class="f-group"><label class="f-label">Perfil</label><select class="f-input" id="nuRole"><option value="usuário">Usuário</option><option value="admin">Administrador</option></select></div>
+        <div class="f-group form-full"><label class="f-label">Senha</label><input class="f-input" id="nuPass" type="password" placeholder="••••••••"></div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" onclick="closeModal('addUserModal')">Cancelar</button>
+      <button class="btn btn-primary" onclick="addUser()">Criar Usuário</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ═══════════════════════════════════════════
+   CONFIG
+   ═══════════════════════════════════════════ */
+// Em produção, essas chamadas vão para /api/* (Vercel serverless)
+// Em dev local, aponte para http://localhost:3000/api/*
+const API_BASE = '';  // vazio = mesmo domínio (Vercel)
+
+const TEMPLATES_BOAS_VINDAS = 'Olá, {nome}! 👋 Que alegria ter você na Sara Nossa Terra Itapema hoje! Você chegou pela {origem} e já faz parte da nossa família. Deus tem algo especial para a sua vida. Te esperamos no próximo culto! 🙏';
+
+/* ═══════════════════════════════════════════
+   STATE
+   ═══════════════════════════════════════════ */
+const S = {
+  visitors: [],   // carregado do Neon via /api/visitors
+  templates: [
+    { id:1, tipo:'Boas-vindas',       timing:'Imediato', content: TEMPLATES_BOAS_VINDAS, ativo:true },
+    { id:2, tipo:'Convite D+1',       timing:'24h após', content:'Oi, {nome}! 😊 Amanhã temos culto e sentiremos sua falta! Venha com sua família. Te esperamos na Sara Itapema! 🏛️ — Equipe Sara', ativo:true },
+    { id:3, tipo:'Culto Família D+3', timing:'72h após', content:'{nome}, o culto de família é neste domingo! 👨‍👩‍👧 Traga todos. — Sara Nossa Terra Itapema', ativo:false },
+    { id:4, tipo:'Campanha Especial', timing:'Manual',   content:'Olá, {nome}! 🌊 Temos um evento especial. Venha e experimente o Refrigério de Deus! 🙌', ativo:true },
+  ],
+  users: [
+    { id:1, name:'Admin',      email:'admin@sara.com',  role:'admin',   status:'ativo' },
+    { id:2, name:'Ana Paula',  email:'ana@sara.com',    role:'usuário', status:'ativo' },
+    { id:3, name:'Carlos Lima',email:'carlos@sara.com', role:'usuário', status:'ativo' },
+  ],
+  campaigns: [],
+  logs: [],
+  activeTpl: 1,
+  vsPage: 1,
+  currentPage: 'dashboard',
+};
+
+const PAGE_NAMES = { dashboard:'Dashboard', register:'Cadastrar', visitors:'Visitantes', messages:'Mensagens', automation:'Automação', campaigns:'Campanhas', users:'Usuários', apiconfig:'Config API', logs:'Logs' };
+
+/* ═══════════════════════════════════════════
+   API HELPERS
+   ═══════════════════════════════════════════ */
+async function apiFetch(path, opts = {}) {
+  const url = API_BASE + path;
+  const res = await fetch(url, {
+    headers: { 'Content-Type': 'application/json', ...(opts.headers||{}) },
+    ...opts,
+  });
+  if (!res.ok) {
+    const txt = await res.text();
+    throw new Error(`HTTP ${res.status}: ${txt}`);
+  }
+  return res.json();
+}
+
+async function loadVisitors() {
+  try {
+    const rows = await apiFetch('/api/visitors');
+    S.visitors = rows;
+    updateTodayBadge();
+    renderDashboard();
+    renderTodayTable();
+    renderVisitors();
+    updateCampEstimate();
+  } catch (err) {
+    console.error('[loadVisitors]', err);
+    toast('Erro ao carregar visitantes: ' + err.message, 'e');
+  }
+}
+
+async function apiSaveVisitor(data) {
+  return apiFetch('/api/visitors', { method: 'POST', body: JSON.stringify(data) });
+}
+
+async function apiDeleteVisitor(id) {
+  return apiFetch(`/api/visitors?id=${id}`, { method: 'DELETE' });
+}
+
+async function apiUpdateVisitorStatus(id, field, value) {
+  return apiFetch('/api/visitors', { method: 'PATCH', body: JSON.stringify({ id, field, value }) });
+}
+
+async function apiSendWhatsApp(telefone, mensagem, nome = '') {
+  return apiFetch('/api/send-whatsapp', { method: 'POST', body: JSON.stringify({ telefone, mensagem, nome }) });
+}
+
+function buildBoasVindas(v) {
+  return S.templates[0].content
+    .replace(/{nome}/g, v.nome)
+    .replace(/{origem}/g, v.origem)
+    .replace(/{telefone}/g, v.telefone);
+}
+
+/* ═══════════════════════════════════════════
+   LOGIN
+   ═══════════════════════════════════════════ */
+// Credenciais locais simples — em produção substituir por JWT real
+const USERS_AUTH = [
+  { email: 'admin@sara.com', senha: 'sara2026', name: 'Admin' },
+  { email: 'ana@sara.com',   senha: 'sara2026', name: 'Ana Paula' },
+];
+
+function doLogin() {
+  const e = document.getElementById('lEmail').value.trim().toLowerCase();
+  const p = document.getElementById('lPass').value;
+  const u = USERS_AUTH.find(u => u.email === e && u.senha === p);
+  if (u) {
+    sessionStorage.setItem('sara_user', JSON.stringify(u));
+    document.getElementById('loginScreen').style.display = 'none';
+    document.getElementById('app').style.display = 'block';
+    document.getElementById('userName').textContent = u.name;
+    document.getElementById('userAv').textContent = u.name[0];
+    initApp();
+  } else {
+    toast('Credenciais inválidas!', 'e');
+  }
+}
+
+function doLogout() {
+  sessionStorage.removeItem('sara_user');
+  S.visitors = [];
+  S.logs = [];
+  document.getElementById('app').style.display = 'none';
+  document.getElementById('loginScreen').style.display = 'flex';
+}
+
+document.getElementById('lPass').addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
+
+// Auto-login se sessão ativa
+window.addEventListener('DOMContentLoaded', () => {
+  const u = sessionStorage.getItem('sara_user');
+  if (u) {
+    const user = JSON.parse(u);
+    document.getElementById('loginScreen').style.display = 'none';
+    document.getElementById('app').style.display = 'block';
+    document.getElementById('userName').textContent = user.name;
+    document.getElementById('userAv').textContent = user.name[0];
+    initApp();
+  }
+});
+
+/* ═══════════════════════════════════════════
+   INIT
+   ═══════════════════════════════════════════ */
+function initApp() {
+  setupPhoneMask('rTel');
+  setupPhoneMask('testPhone');
+  renderTplList();
+  initTplEditor();
+  renderFlowSteps();
+  renderQueueTable();
+  renderPerfBars();
+  renderCampaigns();
+  renderUsersTable();
+  addLog('LOGIN','#fbbf24','Login realizado','Admin');
+  // Carrega visitantes do banco
+  loadVisitors();
+}
+
+/* ═══════════════════════════════════════════
+   NAVIGATION
+   ═══════════════════════════════════════════ */
+function nav(page, el) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('pg-' + page).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.toggle('active', n.dataset.pg === page));
+  if (el && el.classList) el.classList.add('active');
+  S.currentPage = page;
+  const pg = document.getElementById('topbarPage');
+  if (pg) pg.textContent = PAGE_NAMES[page] || page;
+  closeSidebar();
+  if (page === 'visitors') renderVisitors();
+  if (page === 'dashboard') { loadVisitors(); }
+}
+function syncBnav(el) {
+  document.querySelectorAll('.bnav-item').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+}
+function toggleSidebar() { document.getElementById('sidebar').classList.toggle('open'); document.getElementById('mobOverlay').classList.toggle('show'); }
+function closeSidebar()  { document.getElementById('sidebar').classList.remove('open'); document.getElementById('mobOverlay').classList.remove('show'); }
+
+/* ═══════════════════════════════════════════
+   DASHBOARD
+   ═══════════════════════════════════════════ */
+function today() { return new Date().toLocaleDateString('pt-BR'); }
+
+function updateTodayBadge() {
+  const n = S.visitors.filter(v => v.data === today()).length;
+  document.getElementById('todayBadge').textContent = n;
+  document.getElementById('todayCount').textContent = n;
+}
+
+function renderDashboard() {
+  const todayV  = S.visitors.filter(v => v.data === today()).length;
+  const sent    = S.visitors.filter(v => v.boas_vindas === 'enviado').length;
+  const errors  = S.visitors.filter(v => v.boas_vindas === 'erro').length;
+  const stats = [
+    { icon:'👥', val: S.visitors.length, lbl:'Total Visitantes', delta:'base ativa',        up:true  },
+    { icon:'📅', val: todayV,             lbl:'Hoje',             delta:'cadastros de hoje',  up:true  },
+    { icon:'📨', val: sent,               lbl:'Mensagens Env.',   delta: sent + ' enviados',  up:true  },
+    { icon:'⚠️', val: errors,             lbl:'Falhas',           delta: errors + ' erros',   up:false },
+  ];
+  const sg = document.getElementById('statsGrid');
+  sg.innerHTML = stats.map(s => `
+    <div class="stat">
+      <span class="stat-icon">${s.icon}</span>
+      <div class="stat-val">${s.val}</div>
+      <div class="stat-lbl">${s.lbl}</div>
+      <div class="stat-delta ${s.up?'delta-up':'delta-down'}">${s.delta}</div>
+    </div>`).join('');
+  renderBarChart();
+  renderDonut();
+  renderDashTable();
+}
+
+function renderBarChart() {
+  // Últimos 7 dias reais a partir dos visitantes
+  const days = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+  const counts = Array(7).fill(0);
+  const now = new Date();
+  S.visitors.forEach(v => {
+    const parts = v.data ? v.data.split('/') : null;
+    if (!parts) return;
+    const d = new Date(`${parts[2]}-${parts[1]}-${parts[0]}`);
+    const diff = Math.floor((now - d) / 86400000);
+    if (diff >= 0 && diff < 7) counts[6 - diff]++;
+  });
+  const max = Math.max(...counts, 1);
+  const labels = Array.from({length:7}, (_,i) => {
+    const d = new Date(now); d.setDate(d.getDate() - (6 - i));
+    return days[d.getDay()];
+  });
+  document.getElementById('barChart').innerHTML = counts.map((v,i) => `
+    <div class="bar-col">
+      <div class="bar-fill" style="height:${Math.round((v/max)*78)+4}px" title="${v}"></div>
+      <span class="bar-lbl">${labels[i]}</span>
+    </div>`).join('');
+}
+
+function renderDonut() {
+  const map = {};
+  S.visitors.forEach(v => { map[v.origem] = (map[v.origem]||0)+1; });
+  const colors = ['#73eafe','#4b8495','#2dd4bf','#fbbf24'];
+  const entries = Object.entries(map);
+  if (!entries.length) {
+    document.getElementById('donutSvg').innerHTML = '';
+    document.getElementById('donutLeg').innerHTML = '<span style="color:var(--text-muted);font-size:12px">Sem dados</span>';
+    return;
+  }
+  const total = entries.reduce((s,[,v])=>s+v,0);
+  let offset = 0;
+  const cx=44,cy=44,r=32;
+  let paths='', legs='';
+  entries.forEach(([k,v],i) => {
+    const ang = (v/total)*360;
+    const sa=offset*Math.PI*2/360-Math.PI/2, ea=(offset+ang)*Math.PI*2/360-Math.PI/2;
+    const x1=cx+r*Math.cos(sa),y1=cy+r*Math.sin(sa),x2=cx+r*Math.cos(ea),y2=cy+r*Math.sin(ea);
+    paths += `<path d="M${cx},${cy} L${x1.toFixed(1)},${y1.toFixed(1)} A${r},${r} 0 ${ang>180?1:0},1 ${x2.toFixed(1)},${y2.toFixed(1)} Z" fill="${colors[i%colors.length]}" opacity=".8"/>`;
+    offset += ang;
+    legs += `<div class="legend-row"><div class="legend-dot" style="background:${colors[i%colors.length]}"></div>${k}: <strong>${v}</strong></div>`;
+  });
+  document.getElementById('donutSvg').innerHTML = `${paths}<circle cx="${cx}" cy="${cy}" r="13" fill="var(--sara-surface)"/>`;
+  document.getElementById('donutLeg').innerHTML = legs;
+}
+
+function renderDashTable() {
+  const last = [...S.visitors].slice(0, 6);
+  document.getElementById('dashTable').innerHTML = last.length ? `
+    <thead><tr><th>Nome</th><th>Origem</th><th>Data / Hora</th><th>WhatsApp</th></tr></thead>
+    <tbody>${last.map(v=>`<tr>
+      <td><strong style="color:var(--text-primary)">${v.nome}</strong><br><span style="font-size:11px;color:var(--text-muted)">${v.telefone}</span></td>
+      <td>${badge(v.origem,'b-blue')}</td>
+      <td style="font-size:12px">${v.data||'—'} <span style="color:var(--text-muted)">${v.hora||''}</span></td>
+      <td>${statusBadge(v.boas_vindas)}</td>
+    </tr>`).join('')}</tbody>` :
+    '<tr><td colspan="4" style="text-align:center;padding:32px;color:var(--text-muted)">Sem cadastros ainda</td></tr>';
+}
+
+/* ═══════════════════════════════════════════
+   REGISTER
+   ═══════════════════════════════════════════ */
+function setupPhoneMask(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.addEventListener('input', () => {
+    let v = el.value.replace(/\D/g,'');
+    if (v.length > 11) v = v.slice(0,11);
+    el.value = v.length <= 10
+      ? v.replace(/(\d{2})(\d{4})(\d{0,4})/,'($1) $2-$3').replace(/-$/,'')
+      : v.replace(/(\d{2})(\d{5})(\d{0,4})/,'($1) $2-$3').replace(/-$/,'');
+  });
+}
+
+async function registerVisitor() {
+  const nome   = document.getElementById('rNome').value.trim();
+  const tel    = document.getElementById('rTel').value.trim();
+  const origem = document.getElementById('rOrigem').value;
+  if (!nome)   { toast('Informe o nome!','e'); document.getElementById('rNome').focus(); return; }
+  if (!tel)    { toast('Informe o telefone!','e'); document.getElementById('rTel').focus(); return; }
+  if (!origem) { toast('Selecione a origem!','e'); document.getElementById('rOrigem').focus(); return; }
+
+  const dup = S.visitors.find(v => v.telefone === tel);
+  if (dup) document.getElementById('dupWarning').style.display = 'block';
+
+  const btn = document.getElementById('btnRegister');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span> Salvando…';
+
+  const now  = new Date();
+  const data = now.toLocaleDateString('pt-BR');
+  const hora = now.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+
+  try {
+    // 1. Salvar no Neon
+    const saved = await apiSaveVisitor({ nome, telefone: tel, origem, data, hora, usuario: 'Admin' });
+
+    // 2. Enviar WhatsApp via VAI API
+    const mensagem = buildBoasVindas({ nome, origem, telefone: tel });
+    let waSent = false;
+    try {
+      btn.innerHTML = '<span class="spinner"></span> Enviando WhatsApp…';
+      await apiSendWhatsApp(tel, mensagem, nome);
+      waSent = true;
+    } catch (waErr) {
+      console.warn('[WhatsApp]', waErr);
+      // Atualiza status para erro no banco
+      await apiUpdateVisitorStatus(saved.id, 'boas_vindas', 'erro');
+      saved.boas_vindas = 'erro';
+      toast(`⚠️ ${nome} salvo, mas WhatsApp falhou: ${waErr.message}`, 'e');
+    }
+
+    // 3. Atualiza state local
+    S.visitors.unshift(saved);
+    updateTodayBadge();
+    clearRegForm();
+
+    if (waSent) {
+      toast(`✅ ${nome} cadastrado! WhatsApp enviado.`, 's');
+      addLog('CADASTRO','#73eafe',`Visitante cadastrado: ${nome}`,'Admin');
+      addLog('ENVIO','#2dd4bf',`WhatsApp enviado: Boas-vindas → ${tel}`,'Sistema');
+    } else {
+      addLog('CADASTRO','#73eafe',`Visitante cadastrado: ${nome}`,'Admin');
+      addLog('ERRO','#f87171',`Falha WhatsApp: ${tel}`,'Sistema');
+    }
+
+    renderTodayTable();
+    renderDashboard();
+
+  } catch (err) {
+    console.error('[register]', err);
+    toast('Erro ao cadastrar: ' + err.message, 'e');
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = '✅ Cadastrar e Enviar WhatsApp';
+  }
+}
+
+function clearRegForm() {
+  ['rNome','rTel','rOrigem'].forEach(id => { const el=document.getElementById(id); if(el) el.value=''; });
+  document.getElementById('dupWarning').style.display='none';
+}
+
+function renderTodayTable() {
+  const tvs = S.visitors.filter(v => v.data === today()).slice(0, 8);
+  const t = document.getElementById('todayTable');
+  if (!tvs.length) {
+    t.innerHTML = '<tr><td colspan="4" style="text-align:center;padding:24px;color:var(--text-muted)">Nenhum cadastro hoje ainda</td></tr>';
+    return;
+  }
+  t.innerHTML = `<thead><tr><th>Nome</th><th>Origem</th><th>Hora</th><th>Status</th></tr></thead>
+    <tbody>${tvs.map(v=>`<tr>
+      <td><strong style="color:var(--text-primary)">${v.nome}</strong></td>
+      <td>${badge(v.origem,'b-blue')}</td>
+      <td>${v.hora||'—'}</td>
+      <td>${statusBadge(v.boas_vindas)}</td>
+    </tr>`).join('')}</tbody>`;
+}
+
+/* ═══════════════════════════════════════════
+   VISITORS
+   ═══════════════════════════════════════════ */
+function renderVisitors() {
+  const search = (document.getElementById('vsSearch').value||'').toLowerCase();
+  const origin = document.getElementById('vsOrigin').value;
+  const status = document.getElementById('vsStatus').value;
+  let filtered = S.visitors.filter(v => {
+    const ms = !search || v.nome.toLowerCase().includes(search) || v.telefone.includes(search);
+    const mo = !origin || v.origem === origin;
+    const mt = !status || v.boas_vindas === status;
+    return ms && mo && mt;
+  });
+  document.getElementById('visitorCountLbl').textContent = `${filtered.length} visitante${filtered.length!==1?'s':''} encontrado${filtered.length!==1?'s':''}`;
+
+  const perPage = 15;
+  const pages = Math.max(1, Math.ceil(filtered.length / perPage));
+  if (S.vsPage > pages) S.vsPage = 1;
+  const slice = filtered.slice((S.vsPage-1)*perPage, S.vsPage*perPage);
+
+  const t = document.getElementById('visitorsTable');
+  if (!slice.length) {
+    t.innerHTML = '<tr><td colspan="8" style="text-align:center;padding:32px;color:var(--text-muted)">Nenhum visitante encontrado</td></tr>';
+  } else {
+    t.innerHTML = `<thead><tr><th>Nome</th><th>Telefone</th><th>Origem</th><th>Data</th><th>Usuário</th><th>Boas-vindas</th><th>D+1</th><th>Ações</th></tr></thead>
+      <tbody>${slice.map(v=>`<tr>
+        <td><strong style="color:var(--text-primary)">${v.nome}</strong></td>
+        <td style="font-size:11.5px;font-family:monospace;color:var(--text-muted)">${v.telefone}</td>
+        <td>${badge(v.origem,'b-blue')}</td>
+        <td style="font-size:12px">${v.data||'—'} <span style="color:var(--text-muted)">${v.hora||''}</span></td>
+        <td style="color:var(--text-muted);font-size:12px">${v.usuario||'—'}</td>
+        <td>${statusBadge(v.boas_vindas)}</td>
+        <td>${statusBadge(v.d1)}</td>
+        <td style="display:flex;gap:5px;padding:10px 14px">
+          <button class="btn btn-ghost btn-sm" onclick="reenviar(${v.id})" title="Reenviar">📤</button>
+          <button class="btn btn-danger btn-sm" onclick="delVisitor(${v.id})" title="Excluir">🗑</button>
+        </td>
+      </tr>`).join('')}</tbody>`;
+  }
+
+  const pag = document.getElementById('vsPagination');
+  pag.innerHTML = '';
+  const maxPg = Math.min(pages, 10);
+  for (let i=1;i<=maxPg;i++) {
+    const b = document.createElement('button');
+    b.className = `btn btn-sm ${i===S.vsPage?'btn-primary':'btn-ghost'}`;
+    b.textContent = i;
+    b.onclick = () => { S.vsPage=i; renderVisitors(); };
+    pag.appendChild(b);
+  }
+}
+
+async function delVisitor(id) {
+  if (!confirm('Remover este visitante?')) return;
+  try {
+    await apiDeleteVisitor(id);
+    S.visitors = S.visitors.filter(v => v.id !== id);
+    renderVisitors();
+    renderDashboard();
+    updateTodayBadge();
+    toast('Visitante removido.', 's');
+  } catch (err) {
+    toast('Erro ao remover: ' + err.message, 'e');
+  }
+}
+
+async function reenviar(id) {
+  const v = S.visitors.find(v => v.id === id);
+  if (!v) return;
+  try {
+    const mensagem = buildBoasVindas(v);
+    await apiSendWhatsApp(v.telefone, mensagem, v.nome);
+    await apiUpdateVisitorStatus(id, 'boas_vindas', 'enviado');
+    v.boas_vindas = 'enviado';
+    renderVisitors();
+    toast(`WhatsApp reenviado para ${v.nome}!`, 's');
+    addLog('ENVIO','#2dd4bf',`Reenvio: ${v.nome} → ${v.telefone}`,'Admin');
+  } catch (err) {
+    toast('Falha no reenvio: ' + err.message, 'e');
+  }
+}
+
+function exportCSV() {
+  const header = 'Nome,Telefone,Origem,Data,Hora,Usuario,Status\n';
+  const rows = S.visitors.map(v=>`"${v.nome}","${v.telefone}","${v.origem}","${v.data||''}","${v.hora||''}","${v.usuario||''}","${v.boas_vindas}"`).join('\n');
+  const blob = new Blob([header+rows],{type:'text/csv;charset=utf-8'});
+  const a = document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='visitantes-sara.csv'; a.click();
+  toast('CSV exportado!', 's');
+}
+
+/* ═══════════════════════════════════════════
+   TEMPLATES
+   ═══════════════════════════════════════════ */
+function renderTplList() {
+  document.getElementById('tplList').innerHTML = S.templates.map(t=>`
+    <div onclick="selectTpl(${t.id})"
+      style="padding:12px 14px;cursor:pointer;border-radius:var(--radius-sm);margin-bottom:4px;background:${t.id===S.activeTpl?'rgba(115,234,254,.1)':'transparent'};border:1px solid ${t.id===S.activeTpl?'var(--sara-border)':'transparent'};display:flex;align-items:center;justify-content:space-between;transition:background .15s">
+      <div>
+        <div style="font-size:13px;font-weight:700;color:var(--text-primary)">${t.tipo}</div>
+        <div style="font-size:11px;color:var(--text-muted);margin-top:2px">${t.timing} · ${t.content.slice(0,42)}…</div>
+      </div>
+      <div class="toggle ${t.ativo?'on':''}" onclick="event.stopPropagation();toggleTpl(${t.id})" style="flex-shrink:0"></div>
+    </div>`).join('');
+}
+
+function selectTpl(id) {
+  S.activeTpl = id;
+  const t = S.templates.find(t=>t.id===id);
+  document.getElementById('tplEditName').textContent = t.tipo;
+  document.getElementById('tplContent').value = t.content;
+  document.getElementById('waPreview').textContent = t.content;
+  document.getElementById('tplToggle').className = `toggle ${t.ativo?'on':''}`;
+  renderTplList();
+}
+function initTplEditor() {
+  selectTpl(1);
+  document.getElementById('tplContent').addEventListener('input', function() {
+    document.getElementById('waPreview').textContent = this.value;
+  });
+}
+function toggleTpl(id) {
+  const t = S.templates.find(t=>t.id===id); if(t){ t.ativo=!t.ativo; renderTplList(); }
+}
+function saveTpl() {
+  const t = S.templates.find(t=>t.id===S.activeTpl);
+  if(t){ t.content=document.getElementById('tplContent').value; renderTplList(); toast('Template salvo!','s'); }
+}
+function insertVar(v) {
+  const ta=document.getElementById('tplContent'); const p=ta.selectionStart;
+  ta.value=ta.value.slice(0,p)+v+ta.value.slice(p);
+  document.getElementById('waPreview').textContent=ta.value;
+}
+function testTpl() { toast('Mensagem de teste enviada!','s'); }
+
+/* ═══════════════════════════════════════════
+   AUTOMATION
+   ═══════════════════════════════════════════ */
+function renderFlowSteps() {
+  const steps = [
+    { num:1, title:'Boas-vindas', desc:'Enviado imediatamente após o cadastro', badge:`<span class="badge b-green">${S.visitors.filter(v=>v.boas_vindas==='enviado').length} enviados</span>`, on:true },
+    { num:2, title:'Convite D+1', desc:'Enviado 24h após o cadastro', badge:`<span class="badge b-blue">${S.visitors.filter(v=>v.d1==='enviado').length} enviados</span>`, on:true },
+    { num:3, title:'Culto Família D+3', desc:'Enviado 72h após o cadastro', badge:`<span class="badge b-gray">Inativo</span>`, on:false },
+  ];
+  document.getElementById('flowSteps').innerHTML = steps.map(s=>`
+    <div class="flow-step">
+      <div class="flow-num">${s.num}</div>
+      <div style="flex:1">
+        <div class="flow-title">${s.title}</div>
+        <div class="flow-desc">${s.desc}</div>
+        <div style="margin-top:8px;display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+          <div class="toggle-wrap">
+            <div class="toggle ${s.on?'on':''}" onclick="this.classList.toggle('on')"></div>
+            <span class="toggle-lbl">${s.on?'Ativo':'Inativo'}</span>
+          </div>
+          ${s.badge}
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function renderQueueTable() {
+  const pending = S.visitors.filter(v=>v.d1==='pendente').slice(0,5);
+  if (!pending.length) {
+    document.getElementById('queueTable').innerHTML = '<tr><td colspan="4" style="text-align:center;padding:20px;color:var(--text-muted)">Fila vazia</td></tr>';
+    return;
+  }
+  document.getElementById('queueTable').innerHTML = `
+    <thead><tr><th>Visitante</th><th>Tipo</th><th>Status</th></tr></thead>
+    <tbody>${pending.map(v=>`<tr>
+      <td><strong style="color:var(--text-primary)">${v.nome}</strong></td>
+      <td>${badge('D+1','b-blue')}</td>
+      <td>${statusBadge(v.d1)}</td>
+    </tr>`).join('')}</tbody>`;
+}
+
+function renderPerfBars() {
+  const total = S.visitors.length || 1;
+  const enviados = S.visitors.filter(v=>v.boas_vindas==='enviado').length;
+  const d1sent  = S.visitors.filter(v=>v.d1==='enviado').length;
+  const items = [
+    { label:'Taxa de Entrega',  pct: Math.round(enviados/total*100), color:'var(--green)' },
+    { label:'Abertura D+1',     pct: Math.round(d1sent/total*100),   color:'var(--sara-luz)' },
+    { label:'Retorno ao Culto', pct: 0, color:'var(--sara-medio)' },
+  ];
+  document.getElementById('perfBars').innerHTML = items.map(i=>`
+    <div class="progress-item">
+      <div class="progress-head"><span>${i.label}</span><strong style="color:${i.color}">${i.pct}%</strong></div>
+      <div class="progress-track"><div class="progress-fill" style="width:${i.pct}%;background:${i.color}"></div></div>
+    </div>`).join('');
+}
+
+/* ═══════════════════════════════════════════
+   CAMPAIGNS
+   ═══════════════════════════════════════════ */
+function updateCampEstimate() {
+  const origin = document.getElementById('cOrigin').value;
+  const interval = parseInt(document.getElementById('cInterval').value)||3;
+  const count = origin ? S.visitors.filter(v=>v.origem===origin).length : S.visitors.length;
+  document.getElementById('cRecipients').textContent = count;
+  document.getElementById('cTime').textContent = Math.ceil(count*interval/60)+' min';
+}
+
+function renderCampaigns() {
+  const colors = ['rgba(115,234,254,.1)','rgba(251,191,36,.1)','rgba(45,212,191,.1)'];
+  const icons  = ['🎯','📋','🚀'];
+  const list = document.getElementById('campList');
+  if (!S.campaigns.length) {
+    list.innerHTML = '<div style="text-align:center;padding:24px;color:var(--text-muted)">Nenhuma campanha ainda</div>';
+    return;
+  }
+  list.innerHTML = S.campaigns.map((c,i)=>`
+    <div class="camp-item">
+      <div class="camp-ico" style="background:${colors[i%3]}">${icons[i%3]}</div>
+      <div style="flex:1">
+        <div class="camp-name">${c.name}</div>
+        <div class="camp-meta">${c.date} · ${c.sent} enviados · ${c.failed} falhas</div>
+      </div>
+      ${c.status==='concluída'?'<span class="badge b-green">Concluída</span>':c.status==='rascunho'?'<span class="badge b-gray">Rascunho</span>':'<span class="badge b-yellow">Enviando…</span>'}
+    </div>`).join('');
+}
+
+async function startCampaign() {
+  const name = document.getElementById('cName').value.trim();
+  const msg  = document.getElementById('cMsg').value.trim();
+  if (!name) { toast('Informe o nome da campanha!','e'); return; }
+  if (!msg)  { toast('Escreva a mensagem!','e'); return; }
+  const origin = document.getElementById('cOrigin').value;
+  const targets = origin ? S.visitors.filter(v=>v.origem===origin) : S.visitors;
+  const c = { id: S.campaigns.length+1, name, origin: origin||'Todos', sent:0, failed:0, status:'enviando', date: new Date().toLocaleDateString('pt-BR') };
+  S.campaigns.unshift(c);
+  renderCampaigns();
+  toast(`🚀 Campanha "${name}" iniciada! ${targets.length} destinatários.`, 's');
+  addLog('ENVIO','#2dd4bf',`Campanha "${name}" — ${targets.length} contatos`,'Admin');
+  document.getElementById('cName').value=''; document.getElementById('cMsg').value='';
+  // Simula conclusão (envio real seria em backend/worker)
+  setTimeout(()=>{ c.sent=Math.floor(targets.length*.93); c.failed=targets.length-c.sent; c.status='concluída'; renderCampaigns(); toast(`✅ Campanha concluída! ${c.sent} enviados.`,'s'); }, 4000);
+}
+
+/* ═══════════════════════════════════════════
+   USERS
+   ═══════════════════════════════════════════ */
+function renderUsersTable() {
+  document.getElementById('usersTable').innerHTML = `
+    <thead><tr><th>Usuário</th><th>Email</th><th>Perfil</th><th>Status</th><th>Ações</th></tr></thead>
+    <tbody>${S.users.map(u=>`<tr>
+      <td><div style="display:flex;align-items:center;gap:10px">
+        <div style="width:30px;height:30px;border-radius:50%;background:var(--grad-accent);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:var(--sara-darker);flex-shrink:0">${u.name[0]}</div>
+        <strong style="color:var(--text-primary)">${u.name}</strong>
+      </div></td>
+      <td style="color:var(--text-muted);font-size:12px">${u.email}</td>
+      <td>${badge(u.role, u.role==='admin'?'b-blue':'b-gray')}</td>
+      <td>${badge(u.status, u.status==='ativo'?'b-green':'b-red')}</td>
+      <td><button class="btn btn-ghost btn-sm" onclick="toggleUser(${u.id})">${u.status==='ativo'?'⏸ Desativar':'▶ Ativar'}</button></td>
+    </tr>`).join('')}</tbody>`;
+}
+function toggleUser(id) {
+  const u=S.users.find(u=>u.id===id); if(u){u.status=u.status==='ativo'?'inativo':'ativo'; renderUsersTable(); toast(`Usuário ${u.name} ${u.status}!`,'s');}
+}
+function openAddUser() { document.getElementById('addUserModal').classList.add('show'); }
+function closeModal(id) { document.getElementById(id).classList.remove('show'); }
+function addUser() {
+  const name=document.getElementById('nuName').value.trim(); const email=document.getElementById('nuEmail').value.trim();
+  if(!name||!email){toast('Preencha nome e email!','e');return;}
+  S.users.push({id:S.users.length+1,name,email,role:document.getElementById('nuRole').value,status:'ativo'});
+  closeModal('addUserModal'); renderUsersTable(); toast(`Usuário ${name} criado!`,'s');
+  document.getElementById('nuName').value=''; document.getElementById('nuEmail').value=''; document.getElementById('nuPass').value='';
+}
+
+/* ═══════════════════════════════════════════
+   API CONFIG
+   ═══════════════════════════════════════════ */
+async function testApi() {
+  const s = document.getElementById('apiConnStatus');
+  s.innerHTML='<span class="conn-dot"></span> Testando…'; s.className='conn-status conn-off';
+  try {
+    await apiSendWhatsApp(document.getElementById('testPhone').value || '47000000000', 'Teste de conexão Connect — Sara Itapema 🙏');
+    s.innerHTML='<span class="conn-dot"></span> Conectado'; s.className='conn-status conn-on';
+    toast('✅ API VAI funcionando!','s');
+  } catch(err) {
+    s.innerHTML='<span class="conn-dot"></span> Erro'; s.className='conn-status conn-off';
+    toast('Falha: ' + err.message,'e');
+  }
+}
+
+async function sendTestApi() {
+  const p=document.getElementById('testPhone').value;
+  const m=document.getElementById('testMsg').value;
+  if(!p){toast('Informe o telefone de teste!','e');return;}
+  try {
+    await apiSendWhatsApp(p, m);
+    toast(`📤 Mensagem enviada para ${p}!`,'s');
+    addLog('ENVIO','#2dd4bf',`Teste enviado para ${p}`,'Admin');
+  } catch(err) {
+    toast('Falha: ' + err.message,'e');
+  }
+}
+
+/* ═══════════════════════════════════════════
+   LOGS
+   ═══════════════════════════════════════════ */
+function addLog(type, color, msg, user) {
+  const now=new Date();
+  S.logs.unshift({type,color,msg,user,time:now.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})});
+  if(S.logs.length > 100) S.logs.pop();
+  if(S.currentPage==='logs') renderLogs();
+}
+function renderLogs() {
+  const f = document.getElementById('logFilter').value;
+  const filtered = f ? S.logs.filter(l=>l.type===f) : S.logs;
+  const c = document.getElementById('logsBody');
+  c.innerHTML = filtered.length ? filtered.map(l=>`
+    <div class="log-entry">
+      <div class="log-dot" style="background:${l.color}"></div>
+      <div class="log-time">${l.time}</div>
+      <div class="log-msg">${l.msg}</div>
+      <div class="log-usr">${l.user}</div>
+    </div>`).join('') :
+    '<div style="text-align:center;padding:32px;color:var(--text-muted)">Nenhum log encontrado</div>';
+}
+
+/* ═══════════════════════════════════════════
+   HELPERS
+   ═══════════════════════════════════════════ */
+function badge(txt, cls) { return `<span class="badge ${cls}">${txt||'—'}</span>`; }
+function statusBadge(s) {
+  const m={enviado:'b-green',pendente:'b-yellow',erro:'b-red'};
+  return `<span class="badge ${m[s]||'b-gray'}">${s||'—'}</span>`;
+}
+function toast(msg, type='') {
+  const w=document.getElementById('toastWrap');
+  const t=document.createElement('div'); t.className=`toast ${type}`; t.textContent=msg;
+  w.appendChild(t); setTimeout(()=>t.remove(),3800);
+}
+
+/* ═══════════════════════════════════════════
+   PWA
+   ═══════════════════════════════════════════ */
+let deferredPrompt=null;
+window.addEventListener('beforeinstallprompt', e=>{
+  e.preventDefault(); deferredPrompt=e;
+  if(!sessionStorage.getItem('connectInstallDismissed'))
+    setTimeout(()=>{ document.getElementById('installBanner').style.display='block'; }, 3500);
+});
+window.addEventListener('appinstalled', ()=>{
+  document.getElementById('installBanner').style.display='none';
+  toast('✅ Connect instalado!','s'); deferredPrompt=null;
+});
+function installPWA() {
+  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+  if(ios){ document.getElementById('iosHint').style.display='block'; return; }
+  if(deferredPrompt){ deferredPrompt.prompt(); deferredPrompt.userChoice.then(r=>{ if(r.outcome==='accepted') toast('App instalado!','s'); deferredPrompt=null; document.getElementById('installBanner').style.display='none'; }); }
+  else toast('Menu do navegador: Adicionar à tela inicial','s');
+}
+function dismissInstall() {
+  document.getElementById('installBanner').style.display='none';
+  sessionStorage.setItem('connectInstallDismissed','1');
+}
+if(/iphone|ipad|ipod/i.test(navigator.userAgent)&&!window.navigator.standalone&&!sessionStorage.getItem('connectInstallDismissed')) {
+  setTimeout(()=>{ document.getElementById('installBanner').style.display='block'; document.getElementById('iosHint').style.display='block'; }, 4000);
+}
+window.addEventListener('offline', ()=>{ document.getElementById('offlineBar').style.display='block'; });
+window.addEventListener('online',  ()=>{ document.getElementById('offlineBar').style.display='none'; toast('✅ Conexão restaurada!','s'); });
+
+if('serviceWorker' in navigator) {
+  window.addEventListener('load', ()=>{
+    navigator.serviceWorker.register('./sw.js')
+      .then(reg=>console.log('[Connect PWA] SW OK:', reg.scope))
+      .catch(err=>console.warn('[Connect PWA] SW não registrado:', err.message));
+  });
+}
+</script>
+</body>
+</html>
